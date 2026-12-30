@@ -10,7 +10,9 @@ A pure-black, muted terminal-green **KICK userstyle** for the **Stylus** browser
 
 ## Install with Stylus
 
-[**Install Black Terminal Green from GitHub**](https://raw.githubusercontent.com/CtrlasAltas/kick-black-terminal-green/main/kick-black-terminal-green.user.css) · [**Release downloads**](https://github.com/CtrlasAltas/kick-black-terminal-green/releases/latest)
+[**Install Black Terminal Green from GitHub**](https://raw.githubusercontent.com/CtrlasAltas/kick-black-terminal-green/main/kick-black-terminal-green.user.css) · [**View on UserStyles.world**](https://userstyles.world/style/32334/kick-black-terminal-green) · [**Release downloads**](https://github.com/CtrlasAltas/kick-black-terminal-green/releases/latest)
+
+The [UserStyles.world installation](https://userstyles.world/api/style/32334.user.css) automatically mirrors source updates from this repository. Install from either source, not both.
 
 1. Install [Stylus for Firefox](https://addons.mozilla.org/firefox/addon/styl-us/).
 2. Open the UserCSS installation link and confirm installation in Stylus.
