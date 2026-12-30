@@ -1,0 +1,443 @@
+/* ==UserStyle==
+@name           KICK - Black Terminal Green
+@namespace      CtrlasAltas.Kick.BlackTerminalGreen
+@version        1.0.0
+@description    Pure black and muted terminal-green dark userstyle for KICK, live chat, video player, creator and moderator dashboards.
+@author         CtrlasAltas
+@homepageURL    https://github.com/CtrlasAltas/kick-black-terminal-green
+@supportURL     https://github.com/CtrlasAltas/kick-black-terminal-green/issues
+@updateURL      https://raw.githubusercontent.com/CtrlasAltas/kick-black-terminal-green/main/kick-black-terminal-green.user.css
+@license        GPL-3.0-only
+==/UserStyle== */
+
+@-moz-document url-prefix("https://kick.com/"), url-prefix("https://www.kick.com/"), url-prefix("https://dashboard.kick.com/") {
+    /*
+     * KICK — Black Terminal Green | 1.0.0 | 2026-12-30
+     * CtrlasAltas
+     * CSS-only user style for Kick and its creator dashboard.
+     * First stable release, promoted from the tested Alpha 4.
+     * No scripts, layout changes, media filters or account changes.
+     */
+
+    /* 01 — Shared palette: the four original Black Terminal Green colors. */
+    :root {
+        --btg-black: #000000;
+        --btg-bubble: #000f00;
+        --btg-border: #25452c;
+        --btg-text: #456f4d;
+
+        /* Derived shades for small UI text, chat and interaction feedback. */
+        --btg-foreground: color-mix(in srgb, var(--btg-text) 82%, white);
+        --btg-secondary: color-mix(in srgb, var(--btg-text) 88%, white);
+        --btg-solid: color-mix(in srgb, var(--btg-text) 72%, white);
+        --btg-solid-hover: color-mix(in srgb, var(--btg-text) 64%, white);
+        --btg-hover: color-mix(in srgb, var(--btg-border) 45%, var(--btg-black));
+        --btg-selected: color-mix(in srgb, var(--btg-border) 72%, var(--btg-black));
+        --btg-border-subtle: color-mix(in srgb, var(--btg-border) 68%, var(--btg-black));
+        --btg-glass: color-mix(in srgb, var(--btg-black) 86%, transparent);
+        --btg-state-hover: color-mix(in srgb, var(--btg-border) 48%, transparent);
+        --btg-state-active: color-mix(in srgb, var(--btg-border) 78%, transparent);
+        --btg-inverse-hover: color-mix(in srgb, var(--btg-black) 15%, transparent);
+        --btg-inverse-active: color-mix(in srgb, var(--btg-black) 24%, transparent);
+        --btg-chat-text: var(--btg-foreground);
+        --btg-nickname-brightness: 0.70; /* 70% of original username brightness */
+        --btg-focus: var(--btg-solid);
+    }
+
+    /* 02 — Native Kick and Edge semantic theme tokens.
+     * Both token families were observed on kick.com and dashboard.kick.com.
+     * Identity, chart, critical/warning/positive, and media palettes are not
+     * globally overridden. This preserves chat-name hues, badges and status cues.
+     */
+    :root,
+    html[data-theme="next"],
+    body {
+        /* Kick utility tokens */
+        --color-surface-bg-lowest: var(--btg-black) !important;
+        --color-surface-bg-default: var(--btg-black) !important;
+        --color-surface-bg-highest: var(--btg-bubble) !important;
+        --color-surface-bg-overlay: var(--btg-bubble) !important;
+        --color-surface-bg-overlay-highest: var(--btg-bubble) !important;
+        --color-surface-bg-sunken: var(--btg-bubble) !important;
+        --color-surface-fg-default: var(--btg-foreground) !important;
+        --color-surface-fg-subtle: var(--btg-secondary) !important;
+        --color-surface-fg-decorative: var(--btg-border-subtle) !important;
+        --color-surface-fg-nontext: var(--btg-border) !important;
+        --color-surface-fg-brand: var(--btg-solid) !important;
+        --color-surface-fg-brand-2: var(--btg-solid-hover) !important;
+        --color-glass-bg-default: var(--btg-glass) !important;
+        --color-glass-fg-default: var(--btg-foreground) !important;
+        --color-glass-fg-brand: var(--btg-solid) !important;
+        --color-neutral-bg-default: var(--btg-selected) !important;
+        --color-neutral-fg-default: var(--btg-foreground) !important;
+        --color-neutral-fg-subtle: var(--btg-secondary) !important;
+        --color-neutralInverse-bg-default: var(--btg-solid) !important;
+        --color-neutralInverse-fg-default: var(--btg-black) !important;
+        --color-brand-bg-default: var(--btg-solid) !important;
+        --color-brand-fg-default: var(--btg-black) !important;
+        --color-state-hovered: var(--btg-state-hover) !important;
+        --color-state-activated: var(--btg-state-active) !important;
+        --color-state-pressed: var(--btg-state-active) !important;
+        --color-state-hovered-inverse: var(--btg-inverse-hover) !important;
+        --color-state-activated-inverse: var(--btg-inverse-active) !important;
+        --color-state-pressed-inverse: var(--btg-inverse-active) !important;
+
+        /* Edge component tokens */
+        --edge-color-surface-bg-lowest: var(--btg-black) !important;
+        --edge-color-surface-bg-default: var(--btg-black) !important;
+        --edge-color-surface-bg-highest: var(--btg-bubble) !important;
+        --edge-color-surface-bg-overlay: var(--btg-bubble) !important;
+        --edge-color-surface-bg-overlay-highest: var(--btg-bubble) !important;
+        --edge-color-surface-bg-sunken: var(--btg-bubble) !important;
+        --edge-color-surface-fg-default: var(--btg-foreground) !important;
+        --edge-color-surface-fg-subtle: var(--btg-secondary) !important;
+        --edge-color-surface-fg-decorative: var(--btg-border-subtle) !important;
+        --edge-color-surface-fg-nontext: var(--btg-border) !important;
+        --edge-color-surface-fg-brand: var(--btg-solid) !important;
+        --edge-color-surface-fg-brand-2: var(--btg-solid-hover) !important;
+        --edge-color-glass-bg-default: var(--btg-glass) !important;
+        --edge-color-glass-fg-default: var(--btg-foreground) !important;
+        --edge-color-glass-fg-brand: var(--btg-solid) !important;
+        --edge-color-neutral-bg-default: var(--btg-selected) !important;
+        --edge-color-neutral-fg-default: var(--btg-foreground) !important;
+        --edge-color-neutral-fg-subtle: var(--btg-secondary) !important;
+        --edge-color-neutralInverse-bg-default: var(--btg-solid) !important;
+        --edge-color-neutralInverse-fg-default: var(--btg-black) !important;
+        --edge-color-brand-bg-default: var(--btg-solid) !important;
+        --edge-color-brand-fg-default: var(--btg-black) !important;
+        --edge-color-state-hovered: var(--btg-state-hover) !important;
+        --edge-color-state-activated: var(--btg-state-active) !important;
+        --edge-color-state-pressed: var(--btg-state-active) !important;
+        --edge-color-state-hovered-inverse: var(--btg-inverse-hover) !important;
+        --edge-color-state-activated-inverse: var(--btg-inverse-active) !important;
+        --edge-color-state-pressed-inverse: var(--btg-inverse-active) !important;
+
+        --color-focusLight: var(--btg-focus) !important;
+        --edge-focusRing-outline-color: var(--btg-focus) !important;
+        --edge-focusRing-outline-color-inverse: var(--btg-black) !important;
+        --edge-toggle-border-color: var(--btg-border) !important;
+        --edge-tooltip-bg-color: var(--btg-bubble) !important;
+        --edge-tooltip-fg-color: var(--btg-solid) !important;
+        --edge-sectionHeading-icon-color: var(--btg-solid) !important;
+        --edge-progressBar-bar-default-color: var(--btg-solid) !important;
+        --edge-progressBar-track-color: var(--btg-border-subtle) !important;
+    }
+
+    /* 03 — Base canvas; preserve layout, typography, artwork and media. */
+    html, body {
+        background-color: var(--btg-black) !important;
+        color: var(--btg-foreground) !important;
+        color-scheme: dark;
+        scrollbar-color: var(--btg-border) var(--btg-black);
+    }
+
+    #sidebar-wrapper {
+        background-color: var(--btg-black) !important;
+    }
+
+    /* Legacy neutral surfaces observed in sidebar and channel loading states. */
+    body :is([class~="bg-kick-asphaltBlack-700"],
+           [class~="bg-kick-asphaltBlack-700!"],
+           [class~="bg-gray-600!"],
+           .ui-skeleton) {
+        background-color: var(--btg-bubble) !important;
+    }
+
+    /* 04 — Native component controls, navigation, focus and forms. */
+    :where([data-slot="input-group"], [data-slot="input-group-element"],
+           input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+           textarea, select) {
+        border-color: var(--btg-border) !important;
+        caret-color: var(--btg-solid);
+    }
+
+    :where(input, textarea, [contenteditable="true"])::placeholder {
+        color: var(--btg-secondary) !important;
+    }
+
+    :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+           textarea, select, [data-slot="text-field"]) {
+        color: var(--btg-foreground) !important;
+    }
+
+    /* Do not replace native error outlines or slider geometry. */
+    :where(button, a, input, textarea, select, [role="button"],
+           [role="switch"], [role="tab"], [contenteditable="true"]):focus-visible {
+        outline-color: var(--btg-focus) !important;
+    }
+    :where(input, textarea, select):not([aria-invalid="true"]):focus-visible {
+        border-color: var(--btg-focus) !important;
+    }
+    :where([data-slot="input-group"]):not(:has([aria-invalid="true"])):focus-within {
+        border-color: var(--btg-focus) !important;
+    }
+    :where([aria-invalid="true"]) {
+        border-color: var(--edge-color-surface-feedback-fg-critical, #ff596e) !important;
+    }
+
+    /* Old transparent navigation buttons use a literal white utility. */
+    :where(header, nav, #sidebar-wrapper, #chatroom-footer)
+    :where(button, a, [role="button"])[class~="text-white"][class~="bg-transparent"] {
+        color: var(--btg-foreground) !important;
+    }
+
+    :where([data-slot="tabs-nav-link"])[aria-current="page"],
+    :where([data-slot="tabs-nav-link"])[data-state="active"],
+    :where([data-slot="tabs-nav-link"])[aria-selected="true"] {
+        color: var(--btg-solid) !important;
+    }
+
+    /* Keep native checked/unchecked and disabled differences. */
+    :where(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+        accent-color: var(--btg-solid);
+    }
+    [data-slot="scroll-area-thumb"] {
+        background-color: var(--btg-border) !important;
+    }
+    [data-slot="scroll-area-thumb"]:hover {
+        background-color: var(--btg-text) !important;
+    }
+
+    /* 05 — Live and offline channel chat.
+     * Preserve username colors (dimmed in section 08), badges, emotes, message
+     * sizes and moderation affordances. Only known text/editor surfaces are targeted.
+     */
+    #channel-chatroom {
+        background-color: var(--btg-black) !important;
+        color: var(--btg-foreground) !important;
+    }
+    #chatroom-messages {
+        color: var(--btg-chat-text) !important;
+    }
+    #chatroom-messages [class~="leading-[1.55]"][class~="font-normal"] {
+        color: var(--btg-chat-text) !important;
+    }
+    #channel-chatroom [class~="text-kick-asphaltBlack-350"],
+    #chatroom-messages [class~="text-neutral"],
+    #channel-chatroom [class~="text-[#9FA6AD]"],
+    #channel-chatroom [class~="text-[#768087]"] {
+        color: var(--btg-secondary) !important;
+    }
+    #chat-input-wrapper {
+        background-color: var(--btg-bubble) !important;
+        border-color: var(--btg-border) !important;
+        --tw-inset-ring-color: var(--btg-border) !important;
+        --tw-ring-color: var(--btg-border) !important;
+        box-shadow: inset 0 0 0 1px var(--btg-border) !important;
+    }
+    #chat-input-wrapper:focus-within {
+        border-color: var(--btg-focus) !important;
+        --tw-inset-ring-color: var(--btg-focus) !important;
+        --tw-ring-color: var(--btg-focus) !important;
+        box-shadow: inset 0 0 0 1px var(--btg-focus) !important;
+    }
+    #chat-input-wrapper :where([contenteditable="true"], textarea, input) {
+        color: var(--btg-chat-text) !important;
+        caret-color: var(--btg-solid) !important;
+    }
+    /* Target only controls that actually become active; no display/opacity changes. */
+    #send-message-button {
+        background-color: var(--btg-solid) !important;
+        color: var(--btg-black) !important;
+    }
+    #send-message-button:not(:disabled):hover {
+        background-color: var(--btg-solid-hover) !important;
+    }
+    #channel-chatroom [class~="text-kick-voltGreen-150"] {
+        color: var(--btg-solid) !important;
+    }
+
+    /* 06 — Player chrome only (Alpha 2).
+     * All inspected player button icons use currentColor and text-media-fg-default.
+     * Override media foreground tokens ONLY within the controls bar; native media
+     * geometry, video pixels, thumbnails, captions and unrelated visuals stay intact.
+     */
+    [data-controls-bar] {
+        --color-media-fg-default: var(--btg-solid) !important;
+        --edge-color-media-fg-default: var(--btg-solid) !important;
+    }
+    [data-controls-bar] [class~="text-media-fg-default"],
+    [data-player-video-box] [data-slot="button"][class~="text-media-fg-default"] {
+        color: var(--btg-solid) !important;
+    }
+    [data-controls-bar] button[class~="text-media-fg-default"]:not(:disabled):hover,
+    [data-controls-bar] button[class~="text-media-fg-default"]:focus-visible {
+        color: var(--btg-solid-hover) !important;
+    }
+    /* Observed volume slider thumb; scoped to the controls bar. */
+    [data-controls-bar] [class~="bg-media-fg-default"] {
+        background-color: var(--btg-solid) !important;
+    }
+    [data-controls-bar] [role="slider"] {
+        --tw-ring-color: var(--btg-border) !important;
+        outline-color: var(--btg-focus) !important;
+    }
+
+    /* 07 — Focused corrections to hard-coded light UI (Alpha 2). */
+
+    /* Both header search and the emote picker use the same Edge input-group.
+     * The white ring was a real 2px outline on this container, not the input.
+     * Retain its geometry and visibility, changing border and outline color only.
+     * Do not suppress error focus states.
+     */
+    body [data-slot="input-group"]:not([aria-invalid="true"]):not(:has([aria-invalid="true"])) {
+        border-color: var(--btg-border) !important;
+        outline-color: var(--btg-border) !important;
+    }
+    body [data-slot="input-group"]:not([aria-invalid="true"]):not(:has([aria-invalid="true"])):focus-within {
+        border-color: var(--btg-focus) !important;
+        outline-color: var(--btg-focus) !important;
+        --tw-ring-color: var(--btg-focus) !important;
+        --tw-inset-ring-color: var(--btg-focus) !important;
+    }
+
+    /* Weekly reward card locked countdown: hard-coded text-white utility. */
+    article span[class~="text-white"][class~="bg-black/60"][class~="bottom-4"] {
+        color: var(--btg-solid) !important;
+    }
+
+    /* Sidebar hover-card timer: explicit override of its glass text utility.
+     * The preview image/video and its LIVE/status indicators are not changed.
+     */
+    [data-slot="hover-card-content"] [class~="tabular-nums"][class~="text-glass-fg-default"] {
+        color: var(--btg-solid) !important;
+    }
+
+    /* Channel Points: native default label plus the observed hard-coded white
+     * chevron SVG. Match only this control, not arbitrary SVGs or user badges.
+     */
+    #chatroom-footer button[aria-label="Channel points"],
+    #chatroom-footer button[aria-label="Channel points"] [data-slot="button-label"] {
+        color: var(--btg-solid) !important;
+    }
+    #chatroom-footer button[aria-label="Channel points"] svg[fill="white"],
+    #chatroom-footer button[aria-label="Channel points"] svg[fill="#fff" i],
+    #chatroom-footer button[aria-label="Channel points"] svg[fill="#ffffff" i],
+    #chatroom-footer button[aria-label="Channel points"] svg [fill="current"],
+    #chatroom-footer button[aria-label="Channel points"] svg [fill="white"],
+    #chatroom-footer button[aria-label="Channel points"] svg [fill="#fff" i],
+    #chatroom-footer button[aria-label="Channel points"] svg [fill="#ffffff" i] {
+        color: var(--btg-solid) !important;
+        fill: var(--btg-solid) !important;
+    }
+
+    /* 08 — Chat name brightness (Alpha 2).
+     * The exact nickname button was observed with inline RGB color and these
+     * classes. Brightness adjusts its rendered color without replacing the hue.
+     * No filter is applied to messages, badges, emotes, avatars or video.
+     * Set --btg-nickname-brightness to 1 for the original colors.
+     */
+    #chatroom-messages button[class~="inline"][class~="font-bold"][class~="truncate"][style*="color" i] {
+        filter: brightness(var(--btg-nickname-brightness)) !important;
+    }
+
+    /* 09 — Dashboard scope.
+     * The moderator dashboard shares both native semantic token families with
+     * the main site. For a REGULAR Stylus style, set Applies to URL prefixes:
+     * https://kick.com/ and https://dashboard.kick.com/ (optional www variant).
+     * The UserCSS file includes these prefixes automatically.
+     */
+
+    /* 10 — Alpha 3: observed creator-dashboard white elements.
+     * Leave warning/error/positive icon colors and action states intact.
+     * Change only literal white text, offline badge and unchecked switch thumb.
+     */
+
+    /* Session health labels: All compliant, Stable, Good.
+     * Confirmed three matches within the session-info status cells.
+     */
+    div[class~="items-start"][class~="gap-3"][class~="px-3"][class~="py-4"]
+        > span[class~="text-white"][class~="font-semibold"][class~="gap-1.5"] {
+        color: var(--btg-foreground) !important;
+    }
+
+    /* Offline marker over the preview image, separate from the session badge. */
+    div[class~="bg-[#F4F5F6]"][class~="text-[#070809]"][class~="uppercase"][class~="text-[10px]"] {
+        background-color: var(--btg-solid) !important;
+        color: var(--btg-black) !important;
+    }
+
+    /* Off-state switch thumb; retain the dark checked thumb and native positions. */
+    button[role="switch"][data-state="unchecked"] > span[class~="bg-white"][class~="rounded-full"] {
+        background-color: var(--btg-solid) !important;
+    }
+
+    /* Dashboard right-hand help/info button; its icon inherits currentColor. */
+    button[class~="cursor-help"][class~="bg-transparent"][class~="text-white"] {
+        color: var(--btg-foreground) !important;
+    }
+    button[class~="cursor-help"][class~="bg-transparent"][class~="text-white"]:hover {
+        color: var(--btg-solid-hover) !important;
+    }
+
+    /* 11 — Alpha 3: live sidebar duration fallback (Firefox verification pending).
+     * The top-right duration seen in the user's screenshot was absent from our
+     * live cloud preview. Match only a time element or top-right positioned
+     * text overlay INSIDE a sidebar hover-card's video frame. Do not select
+     * the video, images, bottom progress bar, or top-left LIVE/viewer badge.
+     */
+    [data-slot="hover-card-content"] [class~="aspect-video"]
+        :is(time, :is(div, span)[class~="absolute"][class*="top-"][class*="right-"],
+            :is(div, span)[style*="position: absolute" i][style*="top:" i][style*="right:" i]),
+    [data-slot="hover-card-content"] [class~="aspect-video"]
+        :is(time, :is(div, span)[class~="absolute"][class*="top-"][class*="right-"],
+            :is(div, span)[style*="position: absolute" i][style*="top:" i][style*="right:" i])
+        :is(span, time, div) {
+        --color-media-fg-default: var(--btg-solid) !important;
+        --edge-color-media-fg-default: var(--btg-solid) !important;
+        --color-glass-fg-default: var(--btg-solid) !important;
+        --edge-color-glass-fg-default: var(--btg-solid) !important;
+        color: var(--btg-solid) !important;
+    }
+
+    /* 12 — Alpha 4: creator-dashboard widget toolbar.
+     * The Edit control is a separate default-variant button; preserve it.
+     * The widget controls below it use transparent-variant icon buttons with
+     * data-selected="true" and a native ring-brand-bg-default selection ring.
+     * Match the Edit-style muted green surface rather than a bright outline.
+     * Maintain distinct active, inactive and hover states, geometry and events.
+     */
+    div[class~="rounded-l"][class~="gap-y-4"][class~="px-3"][class~="py-2.5"]
+        > button[data-slot="button"][data-variant="transparent"][data-icon-only="true"] {
+        background-color: var(--btg-hover) !important;
+        color: var(--btg-foreground) !important;
+    }
+    div[class~="rounded-l"][class~="gap-y-4"][class~="px-3"][class~="py-2.5"]
+        > button[data-slot="button"][data-variant="transparent"][data-icon-only="true"][data-selected="true"] {
+        background-color: var(--btg-selected) !important;
+        color: var(--btg-solid) !important;
+        --tw-ring-color: var(--btg-selected) !important;
+        --tw-inset-ring-color: var(--btg-selected) !important;
+    }
+    div[class~="rounded-l"][class~="gap-y-4"][class~="px-3"][class~="py-2.5"]
+        > button[data-slot="button"][data-variant="transparent"][data-icon-only="true"]:not(:disabled):hover {
+        background-color: var(--btg-border) !important;
+        color: var(--btg-solid-hover) !important;
+        --tw-ring-color: var(--btg-border) !important;
+        --tw-inset-ring-color: var(--btg-border) !important;
+    }
+
+    /* 13 — Alpha 4: header trophy hover-card Weekly Reward countdown.
+     * This is a different element from the locked article in section 07.
+     * Its inline lock SVG uses currentColor, so the text and icon both inherit
+     * this override. No change to reward artwork or unlocking behavior.
+     */
+    header [role="group"] button[data-slot="button"]
+        span[class~="absolute"][class~="bottom-2"][class~="bg-black"][class~="text-white"][class~="rounded-full"] {
+        color: var(--btg-solid) !important;
+    }
+
+    /* 14 — Alpha 4: Kick's own PiP button (bottom player controls).
+     * This is distinct from Firefox's floating native video overlay, which
+     * cannot be themed with a web stylesheet. See optional Firefox CSS.
+     */
+    [data-player-video-box] [data-slot="button"][aria-label="Picture in picture"] {
+        color: var(--btg-solid) !important;
+        --color-media-fg-default: var(--btg-solid) !important;
+        --edge-color-media-fg-default: var(--btg-solid) !important;
+    }
+    [data-player-video-box] [data-slot="button"][aria-label="Picture in picture"]:not(:disabled):hover,
+    [data-player-video-box] [data-slot="button"][aria-label="Picture in picture"]:focus-visible {
+        color: var(--btg-solid-hover) !important;
+    }
+}

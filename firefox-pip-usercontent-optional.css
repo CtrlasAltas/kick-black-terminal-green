@@ -1,0 +1,15 @@
+/*
+ * OPTIONAL Firefox native Picture-in-Picture toggle color.
+ * Append to the existing Firefox profile chrome/userContent.css.
+ * Do NOT paste this file into Stylus or replace your existing userContent.css.
+ * Applies only to Kick domains. Requires Firefox profile CSS support and restart.
+ * Experimental: internal selectors verified against Mozilla source, but not
+ * tested in your Firefox build. Remove these lines if they have no effect.
+ * The native PiP feature and video content remain unchanged.
+ */
+@-moz-document domain("kick.com") {
+    #pictureInPictureToggle .pip-icon {
+        color: #79977f !important;
+        fill: #79977f !important;
+    }
+}
