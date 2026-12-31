@@ -58,6 +58,10 @@ KICK's own picture-in-picture control is themed. Firefox's floating native Pictu
 
 [Changelog](CHANGELOG.md) · [Release history](https://github.com/CtrlasAltas/kick-black-terminal-green/releases)
 
+## Maintenance and collection
+
+[Browse all CtrlasAltas Stylus themes](https://github.com/CtrlasAltas/stylus-themes) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+
 ## License
 
 Copyright © 2026 CtrlasAltas. Released under the [GNU General Public License v3.0](LICENSE), GPL-3.0-only.

@@ -1,0 +1,26 @@
+name: Validate UserCSS
+on:
+  push:
+    paths:
+      - 'kick-black-terminal-green.user.css'
+      - 'kick-black-terminal-green-stylus-paste.css'
+      - '.github/workflows/validate.yml'
+  pull_request:
+    paths:
+      - 'kick-black-terminal-green.user.css'
+      - 'kick-black-terminal-green-stylus-paste.css'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: CtrlasAltas/stylus-themes/.github/workflows/validate-usercss.yml@1b01874fe0df362ea92b3e83868ce908afdbad7a
+    with:
+      stylesheet: 'kick-black-terminal-green.user.css'
+      scopes: 'url-prefix:https://kick.com/,url-prefix:https://www.kick.com/,url-prefix:https://dashboard.kick.com/'
+      update-url: 'https://raw.githubusercontent.com/CtrlasAltas/kick-black-terminal-green/main/kick-black-terminal-green.user.css'
+      stable: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
+      paste-file: 'kick-black-terminal-green-stylus-paste.css'
