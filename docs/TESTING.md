@@ -18,3 +18,7 @@ Shared Actions validation checks UserCSS metadata, version policy, exact update 
 ## Release gate
 
 Check stable update URL/namespace, plain-paste parity, preservation of identity/status colors and user assets, accurate README/changelog, privacy-redacted screenshots, Firefox/Stylus confirmation and maintainer approval. Any Chromium-only or rare states remain unverified unless personally tested.
+
+## Stable release verification
+
+The first stable release is promoted from Alpha 4 after hands-on testing on Firefox with Stylus. KICK may update its website, add features, or change component styles; bugs, unthemed elements and new interface changes will be investigated and addressed in future updates when discovered or reported. Other browsers have not been comprehensively tested.
